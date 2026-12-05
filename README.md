@@ -1,6 +1,6 @@
 # Login Səhifəsinin Təhlükəsizlik Analizi
 
-**NV ProjectLab — Cybersecurity Interview Task**
+# Hazırladı: Lalə Əlili
 
 ## 1. Layihə haqqında
 
