@@ -1,0 +1,83 @@
+[
+  {
+    "id": "V1",
+    "title": "SQL Injection",
+    "risk": "Critical",
+    "vulnerable_exploited": true,
+    "secure_blocked": true,
+    "evidence_vulnerable": "admin' -- / ' OR '1'='1' -- → 302, parolsuz giriş; ' → SQL sorğusu səhifədə göstərilir",
+    "evidence_secure": "eyni payload-lar → 401, sessiya yaranmır, xəta mesajında sorğu yoxdur"
+  },
+  {
+    "id": "V2",
+    "title": "Şifrələrin açıq saxlanması",
+    "risk": "Critical",
+    "vulnerable_exploited": true,
+    "secure_blocked": true,
+    "evidence_vulnerable": "DB-də admin şifrəsi: 'Admin123!'",
+    "evidence_secure": "DB-də: scrypt:32768:8:1$v7GCqM8ibCmuhXR… (scrypt, salt-lı)"
+  },
+  {
+    "id": "V3",
+    "title": "Brute-force qorunması yoxdur",
+    "risk": "High",
+    "vulnerable_exploited": true,
+    "secure_blocked": true,
+    "evidence_vulnerable": "30 sözlük cəhdindən 21-cı cəhddə şifrə tapıldı, heç bir məhdudiyyət yox",
+    "evidence_secure": "30 cəhddən yalnız 5-i işlənib, 25-i 429 ilə bloklanıb; düzgün şifrə belə 429 qaytardı"
+  },
+  {
+    "id": "V3b",
+    "title": "UX: real istifadəçi bloklanmır",
+    "risk": "—",
+    "vulnerable_exploited": null,
+    "secure_blocked": true,
+    "evidence_vulnerable": "—",
+    "evidence_secure": "hücumçu hesabı bloklayıb (düzgün şifrə ilə belə 429), real istifadəçi öz cihazından 302 (giriş uğurlu)"
+  },
+  {
+    "id": "V4",
+    "title": "Reflected XSS",
+    "risk": "High",
+    "vulnerable_exploited": true,
+    "secure_blocked": true,
+    "evidence_vulnerable": "<script> cavabda olduğu kimi qayıdır (icra olunur)",
+    "evidence_secure": "&lt;script&gt; kimi escape olunur + CSP başlığı mövcuddur"
+  },
+  {
+    "id": "V5",
+    "title": "HTTPS / cookie bayraqları / başlıqlar",
+    "risk": "High",
+    "vulnerable_exploited": true,
+    "secure_blocked": true,
+    "evidence_vulnerable": "Set-Cookie-də HttpOnly/Secure/SameSite yoxdur; HSTS/CSP/nosniff başlıqları yoxdur",
+    "evidence_secure": "HTTP → 308 HTTPS yönləndirməsi; cookie: HttpOnly+Secure+SameSite=Lax; HSTS, CSP, nosniff mövcuddur"
+  },
+  {
+    "id": "V6",
+    "title": "İstifadəçi enumeration-u",
+    "risk": "Medium",
+    "vulnerable_exploited": true,
+    "secure_blocked": true,
+    "evidence_vulnerable": "mövcud: «Şifrə yanlışdır» / mövcud deyil: «Belə istifadəçi yoxdur»",
+    "evidence_secure": "hər iki halda: «İstifadəçi adı və ya şifrə yanlışdır» (401)"
+  },
+  {
+    "id": "V7",
+    "title": "CSRF",
+    "risk": "Medium",
+    "vulnerable_exploited": true,
+    "secure_blocked": true,
+    "evidence_vulnerable": "CSRF tokeni olmadan göndərilən POST qəbul edilir (302)",
+    "evidence_secure": "token yoxdur → 400, saxta token → 400"
+  },
+  {
+    "id": "V8",
+    "title": "Sabit secret key (sessiya saxtalaşdırma)",
+    "risk": "High",
+    "vulnerable_exploited": true,
+    "secure_blocked": true,
+    "evidence_vulnerable": "'secret' ilə imzalanmış saxta cookie → admin panelinə giriş",
+    "evidence_secure": "eyni saxta cookie rədd edilir → /login-ə yönləndirilir"
+  }
+]

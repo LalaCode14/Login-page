@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ heading }}</title>
+  <link rel="stylesheet" href="/static/login.css">
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="lamp" aria-hidden="true"></div>
+  <main class="stage">
+    <section class="card">
+      <h1 class="title small">{{ heading }}</h1>
+      {% if text %}<p>{{ text }}</p>{% endif %}
+      {% if link %}<a class="link" href="{{ link }}">{{ link_text }}</a>{% endif %}
+    </section>
+  </main>
+  <script src="/static/login.js" defer></script>
+</body>
+</html>

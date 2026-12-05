@@ -1,0 +1,3 @@
+Flask>=3.0
+cryptography>=42.0   # yalnız lokal HTTPS (ssl_context="adhoc") üçün
+reportlab>=4.0       # yalnız PDF hesabatı yaratmaq üçün (report/md_to_pdf.py)
